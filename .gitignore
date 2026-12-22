@@ -1,0 +1,61 @@
+# Lingkungan & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data percakapan (jangan pernah di-commit)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+
+# Profil persona pribadi di direktori kerja
+/personas.toml
+
+# Berkas debug payload (berisi percakapan)
+*.payload.jsonl
+payload*.jsonl
+
+# Rahasia dan konfigurasi pribadi
+.env
+.env.*
+*.pem
+*.key
+config.json
+instance-*.json
+
+# Editor, OS, log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+
+# Berkas sementara uji (hasil pemeriksaan browser memuat tangkapan layar; hasil yang sengaja dikomit ada di docs/ dan eval/results/)
+/tmp/
+*.tmp
+
+# Hasil mentah evaluasi: TIDAK dipublikasikan sementara (ukuran besar, memuat keluaran model mentah dan sebagian turunan percakapan nyata).
+# Salinan lokal dipertahankan. Lihat eval/README.md dan EVALUATION.md 17.7.
+/eval/results/
+
+# Dikeluarkan dari publikasi (audit privasi): kasus turunan percakapan nyata dan tangkapan layar lama
+/eval/cases_ketersediaan.json
+/eval/cases_dengar.json
+/docs/screenshots/archive-pre-stabilization/
+/docs/screenshots/v0.3-arsip/
+
+# Catatan debug dan jejak lokal
+*.jsonl
+regresi/

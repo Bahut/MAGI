@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magi-terminal"
+version = "0.4.0a1"
+description = "MAGI: experimental local multi-agent discussion prototype (SHINJI, ASUKA, REI on one Ollama model, with a final answer and memory)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Bahut/MAGI"
+
+[project.scripts]
+magi = "magi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+magi = ["personas.toml", "gui/static/*"]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="t d">
+  <title id="t">Planned: Episode 05, Different Minds.</title>
+  <desc id="d">Teaser card for a planned future chapter (multiple models). Not available yet.</desc>
+  <rect width="1000" height="300" fill="#000"/>
+  <g fill="#fff">
+    <text x="50" y="70" font-family="'Helvetica Neue',Helvetica,Arial,'Noto Sans','DejaVu Sans',sans-serif" font-size="28" font-weight="700" textLength="180" lengthAdjust="spacingAndGlyphs">EPISODE: 05</text>
+    <text x="950" y="70" text-anchor="end" font-family="'Helvetica Neue',Helvetica,Arial,'Noto Sans','DejaVu Sans',sans-serif" font-size="28" font-weight="700" textLength="140" lengthAdjust="spacingAndGlyphs">PLANNED</text>
+    <text x="50" y="230" font-family="Didot,'Bodoni 72','Playfair Display','Noto Serif','DejaVu Serif',Georgia,'Times New Roman',serif" font-size="120" font-weight="900" textLength="900" lengthAdjust="spacingAndGlyphs">DIFFERENT MINDS</text>
+  </g>
+</svg>

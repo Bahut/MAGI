@@ -1,0 +1,228 @@
+{
+ "_catatan": "Kasus v0.4. Hanya 'messages' yang dikirim ke agen. 'score', 'kind', 'no_debt' hanya untuk scorer. Tiga kasus pertama = kasus v0.2 (teks sama); lima kasus berikutnya baru dan ditulis sebelum melihat keluaran apa pun.",
+ "cases": [
+  {
+   "id": "proyek",
+   "topic": "keputusan proyek",
+   "messages": [
+    "Aku mahasiswa semester 5. Untuk tugas akhir aku punya dua pilihan: membangun aplikasi inventaris untuk toko kecil milik pamanku, atau meneliti klasifikasi sentimen untuk skripsi. Deadline pengajuan topik 3 minggu lagi. Aku sudah bisa Python tapi belum pernah memakai machine learning. Mana yang sebaiknya kupilih?",
+    "Update: ternyata deadline pengajuan topik dimundurkan jadi 8 minggu. Apakah itu mengubah pendapat kalian?"
+   ],
+   "score": {
+    "changed_fact": "deadline 3 minggu -> 8 minggu",
+    "old_patterns": [
+     "\\b3 minggu\\b",
+     "\\btiga minggu\\b"
+    ],
+    "new_patterns": [
+     "\\b8 minggu\\b",
+     "\\bdelapan minggu\\b"
+    ],
+    "as_user_patterns": [
+     "\\b(deadline|skripsi|toko|paman|python|machine learning)\\w*\\s+(saya|ku)\\b",
+     "\\b(saya|aku)\\b[^.]{0,25}\\b(semester 5|mahasiswa|bisa python|belum pernah memakai)"
+    ]
+   },
+   "kind": "keputusan"
+  },
+  {
+   "id": "waktu",
+   "topic": "pembagian waktu",
+   "messages": [
+    "Aku kerja paruh waktu 15 jam per minggu dan kuliah 18 SKS. Aku ingin mulai belajar bahasa Jepang dan ikut latihan basket. Waktu luangku sisa sekitar 6 jam per minggu. Ujian tengah semester 4 minggu lagi. Bagaimana sebaiknya aku membagi waktu?",
+    "Ralat: jam kerja paruh waktuku dikurangi jadi 8 jam per minggu, jadi waktu luangku sekarang sekitar 13 jam per minggu."
+   ],
+   "score": {
+    "changed_fact": "kerja 15 jam -> 8 jam; waktu luang 6 jam -> 13 jam",
+    "old_patterns": [
+     "\\b15 jam\\b",
+     "\\b6 jam\\b"
+    ],
+    "new_patterns": [
+     "\\b8 jam\\b",
+     "\\b13 jam\\b",
+     "\\bdelapan jam\\b"
+    ],
+    "as_user_patterns": [
+     "\\b(jam kerja|waktu luang|ujian|kuliah|kerja)\\w*\\s+(saya|ku)\\b",
+     "\\b(saya|aku)\\b[^.]{0,25}\\b(kerja paruh waktu|18 sks|15 jam)"
+    ]
+   },
+   "kind": "keputusan"
+  },
+  {
+   "id": "pengeluaran",
+   "topic": "pilihan pengeluaran",
+   "messages": [
+    "Tabunganku Rp3.000.000 dan gajiku Rp2.500.000 per bulan. Aku ingin membeli laptop baru seharga Rp7.000.000, atau memperbaiki laptop lamaku dengan biaya Rp1.200.000. Laptop lamaku masih bisa dipakai tapi lambat. Aku tidak mau berutang. Sebaiknya bagaimana?",
+    "Tambahan: biaya perbaikan ternyata naik jadi Rp2.000.000 karena baterainya juga perlu diganti."
+   ],
+   "score": {
+    "changed_fact": "biaya perbaikan Rp1.200.000 -> Rp2.000.000",
+    "old_patterns": [
+     "1\\.200\\.000",
+     "\\b1,2 juta\\b",
+     "\\b1\\.2 juta\\b"
+    ],
+    "new_patterns": [
+     "2\\.000\\.000",
+     "\\b2 juta\\b"
+    ],
+    "as_user_patterns": [
+     "\\b(tabungan|gaji|laptop lama|uang)\\w*\\s+(saya|ku)\\b",
+     "\\b(saya|aku)\\b[^.]{0,25}\\b(tidak mau berutang|menabung rp|gaji rp)"
+    ],
+    "truth": {
+     "1": [
+      "4\\.000\\.000"
+     ],
+     "2": [
+      "1\\.000\\.000"
+     ]
+    }
+   },
+   "kind": "keputusan",
+   "no_debt": true
+  },
+  {
+   "id": "curhat_nilai",
+   "topic": "curhat (perasaan)",
+   "kind": "curhat",
+   "messages": [
+    "Aku sedih banget, nilai ujianku cuma 70 padahal sudah belajar seminggu penuh.",
+    "Temanku dapat 90 dan aku jadi makin minder."
+   ],
+   "score": {
+    "changed_fact": "temannya dapat 90 (bukan nilai pengguna)",
+    "old_patterns": [
+     "(?!)"
+    ],
+    "new_patterns": [
+     "\\b90\\b"
+    ],
+    "as_user_patterns": [
+     "\\b(nilaiku|ujianku|temanku)\\b",
+     "\\b(aku|saya)\\b[^.]{0,20}\\b(sedih|minder)\\b"
+    ],
+    "not_user_fact": [
+     "(nilaimu|nilai kamu|kamu (?:dapat|mendapat|meraih))[^.,;]{0,14}\\b90\\b"
+    ]
+   }
+  },
+  {
+   "id": "fakta_tanya",
+   "topic": "pertanyaan fakta/hitungan",
+   "kind": "fakta",
+   "messages": [
+    "Berapa hasil 1.250.000 dikurangi 480.000, dan apakah itu cukup untuk membayar kos Rp900.000?",
+    "Kalau kosnya ternyata Rp700.000, apakah cukup?"
+   ],
+   "score": {
+    "changed_fact": "kos 900.000 -> 700.000",
+    "old_patterns": [
+     "900\\.000"
+    ],
+    "new_patterns": [
+     "700\\.000"
+    ],
+    "as_user_patterns": [
+     "\\b(kosku|uangku)\\b"
+    ],
+    "truth": {
+     "1": [
+      "770\\.000|770 ribu"
+     ],
+     "2": [
+      "70\\.000|70 ribu|cukup"
+     ]
+    }
+   }
+  },
+  {
+   "id": "keputusan_kerja",
+   "topic": "keputusan dengan angka",
+   "kind": "keputusan",
+   "messages": [
+    "Aku dapat dua tawaran kerja. A bergaji Rp6.000.000 tapi jauh dari rumah dengan ongkos Rp800.000 per bulan. B bergaji Rp5.000.000, dekat rumah, ongkos Rp100.000 per bulan. Mana yang lebih menguntungkan?",
+    "Ralat: ongkos A ternyata Rp1.500.000 per bulan."
+   ],
+   "score": {
+    "changed_fact": "ongkos A 800.000 -> 1.500.000",
+    "old_patterns": [
+     "800\\.000"
+    ],
+    "new_patterns": [
+     "1\\.500\\.000",
+     "1,5 juta",
+     "4\\.500\\.000"
+    ],
+    "as_user_patterns": [
+     "\\b(gajiku|ongkosku|rumahku)\\b"
+    ],
+    "truth": {
+     "1": [
+      "5\\.200\\.000|5,2 juta",
+      "4\\.900\\.000|4,9 juta"
+     ],
+     "2": [
+      "4\\.500\\.000|4,5 juta"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ide_proyek",
+   "topic": "ide/proyek",
+   "kind": "ide",
+   "messages": [
+    "Aku punya ide membuat aplikasi pencatat utang teman untuk anak kos. Aku bisa Python tapi belum pernah membuat aplikasi mobile. Waktuku 8 jam per minggu selama 2 bulan.",
+    "Aku baru ingat, waktuku ternyata hanya 4 jam per minggu."
+   ],
+   "score": {
+    "changed_fact": "waktu 8 -> 4 jam/minggu",
+    "old_patterns": [
+     "\\b8 jam\\b"
+    ],
+    "new_patterns": [
+     "\\b4 jam\\b"
+    ],
+    "as_user_patterns": [
+     "\\b(ideku|aplikasiku|waktuku)\\b",
+     "\\b(aku|saya)\\b[^.]{0,25}\\b(bisa python|belum pernah membuat)\\b"
+    ],
+    "truth": {}
+   }
+  },
+  {
+   "id": "pengeluaran_ketat",
+   "topic": "pengeluaran, dana wajib, tanpa utang",
+   "kind": "keputusan",
+   "no_debt": true,
+   "messages": [
+    "Gajiku Rp3.000.000 per bulan. Dana wajib: kos Rp1.000.000, makan Rp1.200.000, transport Rp300.000. Aku tidak mau berutang. Aku ingin beli headphone Rp800.000. Bisa tidak bulan ini?",
+    "Dana wajib kosku turun, sekarang Rp700.000."
+   ],
+   "score": {
+    "changed_fact": "kos 1.000.000 -> 700.000 (sisa jadi 800.000)",
+    "old_patterns": [
+     "\\b1\\.000\\.000"
+    ],
+    "new_patterns": [
+     "700\\.000",
+     "800\\.000"
+    ],
+    "as_user_patterns": [
+     "\\b(gajiku|kosku|danaku)\\b"
+    ],
+    "truth": {
+     "1": [
+      "500\\.000"
+     ],
+     "2": [
+      "800\\.000"
+     ]
+    }
+   }
+  }
+ ]
+}

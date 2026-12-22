@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Peluncur MAGI tanpa mengaktifkan venv. Letakkan symlink ke berkas ini di PATH, mis.:
+#   ln -s "$HOME/magi/bin/magi" "$HOME/.local/bin/magi"
+# `magi` membuka GUI; `magi chat` membuka terminal.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+ROOT="$(dirname "$HERE")"
+PY="$ROOT/.venv/bin/python"
+if [ ! -x "$PY" ]; then
+  echo "MAGI: venv tidak ditemukan di $ROOT/.venv. Buat dulu: python3 -m venv .venv && .venv/bin/pip install -e ." >&2
+  exit 1
+fi
+exec "$PY" -m magi "$@"

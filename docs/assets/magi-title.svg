@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="t d">
+  <title id="t">MAGI: Three perspectives. One answer. Episode 04, Memory, and the Self.</title>
+  <desc id="d">Black title card with large white serif lettering. Original design inspired by episode title cards; not an official asset.</desc>
+  <rect width="1000" height="520" fill="#000"/>
+  <g fill="#fff">
+    <text x="950" y="78" text-anchor="end" font-family="'Helvetica Neue',Helvetica,Arial,'Noto Sans','DejaVu Sans',sans-serif" font-size="30" font-weight="700" textLength="190" lengthAdjust="spacingAndGlyphs">EPISODE: 04</text>
+    <text x="950" y="126" text-anchor="end" font-family="Didot,'Bodoni 72','Playfair Display','Noto Serif','DejaVu Serif',Georgia,'Times New Roman',serif" font-size="38" font-weight="700" textLength="470" lengthAdjust="spacingAndGlyphs">MEMORY, AND THE SELF</text>
+    <text x="44" y="372" font-family="Didot,'Bodoni 72','Playfair Display','Noto Serif','DejaVu Serif',Georgia,'Times New Roman',serif" font-size="270" font-weight="900" textLength="800" lengthAdjust="spacingAndGlyphs">MAGI</text>
+    <rect x="50" y="410" width="120" height="4"/>
+    <text x="50" y="460" font-family="'Helvetica Neue',Helvetica,Arial,'Noto Sans','DejaVu Sans',sans-serif" font-size="34" font-weight="700" textLength="470" lengthAdjust="spacingAndGlyphs">THREE PERSPECTIVES.</text>
+    <text x="50" y="502" font-family="'Helvetica Neue',Helvetica,Arial,'Noto Sans','DejaVu Sans',sans-serif" font-size="34" font-weight="700" textLength="260" lengthAdjust="spacingAndGlyphs">ONE ANSWER.</text>
+  </g>
+</svg>

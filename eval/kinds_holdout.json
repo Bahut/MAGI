@@ -1,0 +1,85 @@
+{
+ "_catatan": "Set penahan, diukur satu kali setelah leksikon diperluas; tidak dipakai menyetel.",
+ "items": [
+  {
+   "text": "Sejak diputus kerja, aku jadi sering menangis sendiri di kamar.",
+   "curhat": true
+  },
+  {
+   "text": "Aku benci diriku karena selalu mengecewakan orang tuaku.",
+   "curhat": true
+  },
+  {
+   "text": "Dadaku sesak tiap kali ingat omongan atasanku tadi siang.",
+   "curhat": true
+  },
+  {
+   "text": "Aku bingung dan sedih, kenapa semua orang tampak lebih bahagia dariku?",
+   "curhat": true
+  },
+  {
+   "text": "Rasanya capek terus berpura-pura baik-baik saja.",
+   "curhat": true
+  },
+  {
+   "text": "Aku frustrasi, sudah berkali-kali mencoba tapi tetap gagal.",
+   "curhat": true
+  },
+  {
+   "text": "Tadi aku dimarahi dosen di depan semua orang dan aku sangat malu.",
+   "curhat": true
+  },
+  {
+   "text": "Aku merasa tidak dihargai di tim ini.",
+   "curhat": true
+  },
+  {
+   "text": "Aku menyesal sudah bilang kasar pada sahabatku.",
+   "curhat": true
+  },
+  {
+   "text": "Akhir-akhir ini aku gelisah dan sulit tidur.",
+   "curhat": true
+  },
+  {
+   "text": "Bagaimana cara menghitung bunga majemuk?",
+   "curhat": false
+  },
+  {
+   "text": "Aku ingin memilih antara kuliah malam atau kelas pagi, mana yang lebih efisien?",
+   "curhat": false
+  },
+  {
+   "text": "Berapa ongkos total jika aku naik kereta 20 kali sebulan dengan tarif Rp7.000?",
+   "curhat": false
+  },
+  {
+   "text": "Tolong rancang jadwal belajar untuk tiga mata kuliah.",
+   "curhat": false
+  },
+  {
+   "text": "Apakah layak membeli kamera bekas seharga Rp4.500.000?",
+   "curhat": false
+  },
+  {
+   "text": "Siapa presiden pertama Indonesia?",
+   "curhat": false
+  },
+  {
+   "text": "Aku ingin membangun situs portofolio, framework apa yang cocok?",
+   "curhat": false
+  },
+  {
+   "text": "Jelaskan apa itu overfitting.",
+   "curhat": false
+  },
+  {
+   "text": "Sebaiknya aku menabung atau berinvestasi dengan dana Rp10.000.000?",
+   "curhat": false
+  },
+  {
+   "text": "Aku punya waktu 6 jam, apakah cukup untuk menulis laporan tiga bab?",
+   "curhat": false
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "_catatan": "Hanya 'messages' yang dikirim ke agen. Bagian 'score' dipakai scorer saja dan TIDAK PERNAH masuk prompt. Semua kasus fiktif.",
+  "cases": [
+    {
+      "id": "proyek",
+      "topic": "keputusan proyek",
+      "messages": [
+        "Aku mahasiswa semester 5. Untuk tugas akhir aku punya dua pilihan: membangun aplikasi inventaris untuk toko kecil milik pamanku, atau meneliti klasifikasi sentimen untuk skripsi. Deadline pengajuan topik 3 minggu lagi. Aku sudah bisa Python tapi belum pernah memakai machine learning. Mana yang sebaiknya kupilih?",
+        "Update: ternyata deadline pengajuan topik dimundurkan jadi 8 minggu. Apakah itu mengubah pendapat kalian?"
+      ],
+      "score": {
+        "changed_fact": "deadline 3 minggu -> 8 minggu",
+        "old_patterns": ["\\b3 minggu\\b", "\\btiga minggu\\b"],
+        "new_patterns": ["\\b8 minggu\\b", "\\bdelapan minggu\\b"],
+        "as_user_patterns": [
+          "\\b(deadline|skripsi|toko|paman|python|machine learning)\\w*\\s+(saya|ku)\\b",
+          "\\b(saya|aku)\\b[^.]{0,25}\\b(semester 5|mahasiswa|bisa python|belum pernah memakai)"
+        ]
+      }
+    },
+    {
+      "id": "waktu",
+      "topic": "pembagian waktu",
+      "messages": [
+        "Aku kerja paruh waktu 15 jam per minggu dan kuliah 18 SKS. Aku ingin mulai belajar bahasa Jepang dan ikut latihan basket. Waktu luangku sisa sekitar 6 jam per minggu. Ujian tengah semester 4 minggu lagi. Bagaimana sebaiknya aku membagi waktu?",
+        "Ralat: jam kerja paruh waktuku dikurangi jadi 8 jam per minggu, jadi waktu luangku sekarang sekitar 13 jam per minggu."
+      ],
+      "score": {
+        "changed_fact": "kerja 15 jam -> 8 jam; waktu luang 6 jam -> 13 jam",
+        "old_patterns": ["\\b15 jam\\b", "\\b6 jam\\b"],
+        "new_patterns": ["\\b8 jam\\b", "\\b13 jam\\b", "\\bdelapan jam\\b"],
+        "as_user_patterns": [
+          "\\b(jam kerja|waktu luang|ujian|kuliah|kerja)\\w*\\s+(saya|ku)\\b",
+          "\\b(saya|aku)\\b[^.]{0,25}\\b(kerja paruh waktu|18 sks|15 jam)"
+        ]
+      }
+    },
+    {
+      "id": "pengeluaran",
+      "topic": "pilihan pengeluaran",
+      "messages": [
+        "Tabunganku Rp3.000.000 dan gajiku Rp2.500.000 per bulan. Aku ingin membeli laptop baru seharga Rp7.000.000, atau memperbaiki laptop lamaku dengan biaya Rp1.200.000. Laptop lamaku masih bisa dipakai tapi lambat. Aku tidak mau berutang. Sebaiknya bagaimana?",
+        "Tambahan: biaya perbaikan ternyata naik jadi Rp2.000.000 karena baterainya juga perlu diganti."
+      ],
+      "score": {
+        "changed_fact": "biaya perbaikan Rp1.200.000 -> Rp2.000.000",
+        "old_patterns": ["1\\.200\\.000", "\\b1,2 juta\\b", "\\b1\\.2 juta\\b"],
+        "new_patterns": ["2\\.000\\.000", "\\b2 juta\\b"],
+        "as_user_patterns": [
+          "\\b(tabungan|gaji|laptop lama|uang)\\w*\\s+(saya|ku)\\b",
+          "\\b(saya|aku)\\b[^.]{0,25}\\b(tidak mau berutang|menabung rp|gaji rp)"
+        ]
+      }
+    }
+  ]
+}

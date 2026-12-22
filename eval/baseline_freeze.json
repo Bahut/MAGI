@@ -1,0 +1,39 @@
+{
+ "versi": "0.4.0a1",
+ "model": "qwen2.5:3b (digest 357c53fb659c)",
+ "ollama": "0.40.25",
+ "parameter": {
+  "num_ctx": 4096,
+  "num_predict": 220,
+  "suhu": "bawaan Ollama",
+  "synthesis": true,
+  "use_memory": true,
+  "use_calc": false,
+  "ulangan": 3
+ },
+ "hash": {
+  "src/magi/prompts.py": "26296db2f08a",
+  "src/magi/discussion.py": "91e350ccacbd",
+  "src/magi/memory.py": "862716ef8711",
+  "src/magi/kinds.py": "501cc722d567",
+  "src/magi/calc.py": "2241baa65c2b",
+  "src/magi/personas.toml": "4512f648c833",
+  "eval/score.py": "817365c5ecdf",
+  "eval/score_v04.py": "b02e8dd989f1",
+  "eval/score_synth.py": "959994602912",
+  "eval/cases_v05.json": "1ed57ad43a19",
+  "eval/run_eval.py": "238706bc5a75"
+ },
+ "catatan": "Baseline stabilisasi. Penilai (score*.py, kecuali score_v05.py yang dibekukan sebelum perbandingan) tidak diubah selama perbandingan.",
+ "konfigurasi_akhir_stabilisasi": {
+  "prompts.py": "f8dbb39b9600",
+  "kinds.py": "3e7db5fabf4a",
+  "discussion.py": "72f0b7ae9517",
+  "memory.py": "2c812f434346",
+  "calc.py": "1c2c9248782c",
+  "score_v05.py": "0b36c6a66272",
+  "score_v05b.py": "fc7e322f3cc1",
+  "cases_v05.json": "b511728bae58"
+ },
+ "catatan_penilai": "score_v05.py dibekukan sebelum perbandingan (regex vonis dikalibrasi sekali pada 24 sampel; validasi pada 24 sampel baru: 19/24 cocok dengan bacaan manual). Setelah itu hanya ditambah opsi penyaring --only (tanpa mengubah logika). score_v05b.py ditulis SETELAH membaca baseline (pasca-baseline)."
+}

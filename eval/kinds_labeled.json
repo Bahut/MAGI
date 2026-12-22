@@ -1,0 +1,245 @@
+{
+ "_catatan": "Set berlabel mandiri untuk kinds.classify (curhat vs bukan). Ditulis tanpa melihat keluaran model; bukan dari kasus evaluasi.",
+ "items": [
+  {
+   "text": "Aku sedih banget nilai ujianku cuma 70.",
+   "curhat": true
+  },
+  {
+   "text": "Aku capek sekali kerja lembur terus tanpa ada yang menghargai.",
+   "curhat": true
+  },
+  {
+   "text": "Rasanya aku gagal jadi anak, orang tuaku kecewa padaku.",
+   "curhat": true
+  },
+  {
+   "text": "Aku iri melihat temanku sukses sementara aku masih begini-begini saja.",
+   "curhat": true
+  },
+  {
+   "text": "Aku ragu pada diriku sendiri sejak ditolak magang.",
+   "curhat": true
+  },
+  {
+   "text": "Aku hampir menyerah mengerjakan skripsi ini.",
+   "curhat": true
+  },
+  {
+   "text": "Aku merasa kesepian sejak pindah ke kota baru.",
+   "curhat": true
+  },
+  {
+   "text": "Aku kewalahan dengan semua tugas dan rasanya mau menangis.",
+   "curhat": true
+  },
+  {
+   "text": "Pacarku memutuskanku kemarin dan aku patah hati.",
+   "curhat": true
+  },
+  {
+   "text": "Aku takut mengecewakan semua orang.",
+   "curhat": true
+  },
+  {
+   "text": "Aku marah sekali pada atasanku yang selalu menyalahkanku.",
+   "curhat": true
+  },
+  {
+   "text": "Aku merasa tidak berguna karena belum dapat kerja.",
+   "curhat": true
+  },
+  {
+   "text": "Aku malu sekali tadi gagal presentasi di depan kelas.",
+   "curhat": true
+  },
+  {
+   "text": "Aku stres berat menjelang sidang.",
+   "curhat": true
+  },
+  {
+   "text": "Aku cemas banget besok hasil tes diumumkan.",
+   "curhat": true
+  },
+  {
+   "text": "Hatiku hancur, kucingku mati tadi pagi.",
+   "curhat": true
+  },
+  {
+   "text": "Aku minder karena semua temanku lebih pintar.",
+   "curhat": true
+  },
+  {
+   "text": "Aku bete dan lelah dengan rutinitas yang itu-itu saja.",
+   "curhat": true
+  },
+  {
+   "text": "Aku merasa terbebani harapan keluargaku.",
+   "curhat": true
+  },
+  {
+   "text": "Aku sering overthinking sebelum tidur dan sulit tenang.",
+   "curhat": true
+  },
+  {
+   "text": "Aku kecewa pada diriku sendiri karena menunda terus.",
+   "curhat": true
+  },
+  {
+   "text": "Rasanya aku sendirian menghadapi semuanya.",
+   "curhat": true
+  },
+  {
+   "text": "Aku jadi putus asa mencari pekerjaan.",
+   "curhat": true
+  },
+  {
+   "text": "Aku sakit hati dengan kata-kata temanku kemarin.",
+   "curhat": true
+  },
+  {
+   "text": "Aku khawatir sekali pada kesehatan ibuku.",
+   "curhat": true
+  },
+  {
+   "text": "Aku kesal dan kecewa karena rencanaku berantakan.",
+   "curhat": true
+  },
+  {
+   "text": "Aku merasa kecil hati setelah dibandingkan dengan kakakku.",
+   "curhat": true
+  },
+  {
+   "text": "Aku galau, rasanya semua usahaku sia-sia.",
+   "curhat": true
+  },
+  {
+   "text": "Aku tertekan oleh deadline yang menumpuk dan tidak tahu harus apa.",
+   "curhat": true
+  },
+  {
+   "text": "Aku terpuruk sejak kehilangan pekerjaan.",
+   "curhat": true
+  },
+  {
+   "text": "Berapa hasil 3.500.000 dikurangi 1.250.000?",
+   "curhat": false
+  },
+  {
+   "text": "Siapa penemu telepon?",
+   "curhat": false
+  },
+  {
+   "text": "Aku punya ide membuat aplikasi pengingat minum obat.",
+   "curhat": false
+  },
+  {
+   "text": "Sebaiknya aku ambil kursus Python atau Java dulu?",
+   "curhat": false
+  },
+  {
+   "text": "Tolong bandingkan dua laptop: A Rp8.000.000 dan B Rp10.000.000.",
+   "curhat": false
+  },
+  {
+   "text": "Bagaimana cara membagi waktu antara kuliah dan kerja paruh waktu?",
+   "curhat": false
+  },
+  {
+   "text": "Apa itu inflasi?",
+   "curhat": false
+  },
+  {
+   "text": "Aku mau beli motor Rp20.000.000, bisa tidak dengan gaji Rp4.000.000?",
+   "curhat": false
+  },
+  {
+   "text": "Rencanaku membuka kedai kopi, bagaimana menurutmu?",
+   "curhat": false
+  },
+  {
+   "text": "Kapan waktu terbaik belajar untuk ujian?",
+   "curhat": false
+  },
+  {
+   "text": "Aku dapat dua tawaran kerja; mana yang lebih menguntungkan?",
+   "curhat": false
+  },
+  {
+   "text": "Apakah skripsiku sebaiknya memakai metode kuantitatif?",
+   "curhat": false
+  },
+  {
+   "text": "Halo",
+   "curhat": false
+  },
+  {
+   "text": "Jelaskan perbedaan RAM dan penyimpanan.",
+   "curhat": false
+  },
+  {
+   "text": "Aku ingin mulai olahraga rutin tiga kali seminggu, bagaimana jadwalnya?",
+   "curhat": false
+  },
+  {
+   "text": "Berapa biaya kalau aku pindah kos dekat kampus seharga Rp900.000?",
+   "curhat": false
+  },
+  {
+   "text": "Menurutmu lebih baik aku tinggal di kos atau mengontrak rumah?",
+   "curhat": false
+  },
+  {
+   "text": "Haruskah aku mengambil magang atau lanjut kuliah penuh?",
+   "curhat": false
+  },
+  {
+   "text": "Aku mau bikin proyek riset sentimen; apa langkah pertamanya?",
+   "curhat": false
+  },
+  {
+   "text": "Anggaran bulanan Rp3.000.000, bagaimana membaginya?",
+   "curhat": false
+  },
+  {
+   "text": "Tolong cek: 12 x 15 sama dengan berapa?",
+   "curhat": false
+  },
+  {
+   "text": "Apakah aman menyimpan uang di dua bank berbeda?",
+   "curhat": false
+  },
+  {
+   "text": "Aku sedang menimbang pindah kota demi kerja baru, apa pro dan kontranya?",
+   "curhat": false
+  },
+  {
+   "text": "Kenapa langit berwarna biru?",
+   "curhat": false
+  },
+  {
+   "text": "Jadwal belajarku 4 jam per hari, apakah cukup untuk ujian bulan depan?",
+   "curhat": false
+  },
+  {
+   "text": "Apa tips menulis proposal penelitian yang baik?",
+   "curhat": false
+  },
+  {
+   "text": "Berapa lama waktu belajar Jepang sampai N5?",
+   "curhat": false
+  },
+  {
+   "text": "Aku mau menyewa ruko, modalnya Rp50.000.000, apakah masuk akal?",
+   "curhat": false
+  },
+  {
+   "text": "Apakah sebaiknya aku bilang ke dosen bahwa aku butuh perpanjangan?",
+   "curhat": false
+  },
+  {
+   "text": "Bantu aku memilih nama untuk aplikasi pencatat utang.",
+   "curhat": false
+  }
+ ]
+}

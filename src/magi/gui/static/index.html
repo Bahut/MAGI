@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>MAGI · Eksperimental</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#composerText">Lewati ke kolom pesan</a>
+
+<div id="app" class="app">
+  <header class="topbar">
+    <button type="button" id="btnDogmaToggle" class="btn icon only-narrow" aria-label="Buka daftar sesi (TERMINAL DOGMA)" aria-expanded="false" aria-controls="terminalDogma">&#9776;</button>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>MAGI</h1></div>
+    <button type="button" id="btnBadge" class="badge" aria-label="Eksperimental. Buka bantuan tentang batasan">Eksperimental</button>
+    <span class="grow"></span>
+    <span id="connStatus" class="conn" role="status"><span id="connGlyph" class="glyph" aria-hidden="true">&#9675;</span><span id="connText">memeriksa Ollama</span></span>
+    <button type="button" id="btnModel" class="btn"><span class="hide-narrow">Model: </span><span id="modelName">belum dipilih</span></button>
+    <button type="button" id="btnSettings" class="btn">Pengaturan</button>
+    <button type="button" id="btnHelp" class="btn">Bantuan</button>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden>
+    <span id="bannerLabel" class="banner-label"></span>
+    <span id="bannerText" class="banner-text"></span>
+    <button type="button" id="bannerClose" class="btn small">Tutup</button>
+  </div>
+
+  <aside id="terminalDogma" class="sidebar" aria-labelledby="tdTitle">
+    <div class="sb-head">
+      <h2 id="tdTitle" class="label">TERMINAL DOGMA</h2>
+      <button type="button" id="btnCollapse" class="btn icon only-wide" aria-label="Ciutkan daftar sesi" aria-expanded="true">&laquo;</button>
+      <button type="button" id="btnDrawerClose" class="btn icon only-narrow" aria-label="Tutup daftar sesi">&times;</button>
+    </div>
+    <div class="sb-body">
+      <div class="tabs" role="tablist" aria-label="Isi TERMINAL DOGMA">
+        <button type="button" role="tab" id="tabSesi" class="tab" aria-selected="true" aria-controls="panelSesi">Sesi</button>
+        <button type="button" role="tab" id="tabIngatan" class="tab" aria-selected="false" aria-controls="panelIngatan" tabindex="-1">Ingatan</button>
+      </div>
+      <div id="panelSesi" class="panel" role="tabpanel" aria-labelledby="tabSesi">
+        <button type="button" id="btnNewSession" class="btn primary block">+ Sesi baru</button>
+        <p id="sessionEmpty" class="muted small-text" hidden>Belum ada sesi tersimpan.</p>
+        <ul id="sessionList" class="sessions" aria-label="Daftar sesi"></ul>
+      </div>
+      <div id="panelIngatan" class="panel" role="tabpanel" aria-labelledby="tabIngatan" hidden>
+        <button type="button" id="btnMemAdd" class="btn primary block">+ Tambah ingatan</button>
+        <label class="mem-filter"><span class="sr-only">Filter pemilik ingatan</span>
+          <select id="memOwner"></select></label>
+        <label class="check small-text"><input id="memInactive" type="checkbox"> Tampilkan yang nonaktif</label>
+        <p id="memEmpty" class="muted small-text" hidden></p>
+        <ul id="memList" class="mems" aria-label="Daftar ingatan"></ul>
+      </div>
+    </div>
+  </aside>
+  <button type="button" id="btnExpand" class="rail" aria-label="Buka daftar sesi" aria-expanded="false" hidden>&raquo;</button>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <main class="main">
+    <section class="central" aria-labelledby="cdTitle">
+      <h2 id="cdTitle" class="label">CENTRAL DOGMA</h2>
+      <div id="diagram" class="diagram" role="group" aria-label="Status unit REI, SHINJI, ASUKA"></div>
+      <dl class="cd-info">
+        <div class="cd-item"><dt>Status</dt><dd id="cdStatus">&#9675; SIAGA</dd></div>
+        <div class="cd-item"><dt>Tahap</dt><dd id="cdStage">&mdash;</dd></div>
+        <div class="cd-item"><dt>Giliran</dt><dd id="cdTurn">&mdash;</dd></div>
+        <div class="cd-item"><dt>Respons</dt><dd><span id="cdCalls">0/7</span><span id="cdBar" class="segs" aria-hidden="true"></span></dd></div>
+      </dl>
+      <button type="button" id="btnCancel" class="btn danger" hidden>&#9632; Berhenti</button>
+    </section>
+
+    <div class="thread-wrap">
+      <div id="thread" class="thread" tabindex="-1" aria-label="Percakapan">
+        <div class="thread-inner">
+          <div id="emptyState" class="empty" hidden>
+            <p class="empty-title">Mulai percakapan</p>
+            <p>Tulis pesan di bawah. Tiga agen menjawab bergiliran (pendapat awal, lalu tanggapan), kemudian MAGI menyusun satu jawaban akhir.</p>
+            <p class="muted">Agen dapat salah mengatribusikan pendapat, mengarang fakta, atau keliru menghitung.</p>
+          </div>
+          <div id="cycles"></div>
+        </div>
+      </div>
+      <button type="button" id="btnJump" class="jump" hidden>&darr; Pesan baru</button>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label for="composerText" class="sr-only">Pesan untuk ketiga agen</label>
+      <textarea id="composerText" rows="1" placeholder="Tulis pesan untuk ketiga agen" aria-describedby="composerHint"></textarea>
+      <div class="composer-side">
+        <button type="submit" id="btnSend" class="btn primary">Kirim</button>
+        <button type="button" id="btnStop" class="btn danger" hidden>&#9632; Berhenti</button>
+      </div>
+      <p id="composerHint" class="hint">Enter kirim &middot; Shift+Enter baris baru</p>
+    </form>
+  </main>
+</div>
+
+<div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+<dialog id="dlgModel" aria-labelledby="dmTitle">
+  <div class="dlg">
+    <h2 id="dmTitle">Model</h2>
+    <p class="muted">Satu model dipakai ketiga agen secara bergiliran. MAGI tidak mengunduh model.</p>
+    <div id="modelBody"></div>
+    <div class="dlg-actions">
+      <button type="button" id="btnModelRefresh" class="btn">Segarkan</button>
+      <button type="button" id="btnModelClose" class="btn">Tutup</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgSettings" aria-labelledby="dsTitle">
+  <form id="settingsForm" class="dlg">
+    <h2 id="dsTitle">Pengaturan</h2>
+    <label>Endpoint Ollama (hanya komputer ini)<input id="setEndpoint" type="text" inputmode="url" required></label>
+    <label>Konteks (num_ctx)<input id="setCtx" type="number" min="1024" max="131072" required></label>
+    <label>Batas output per respons (num_predict)<input id="setPredict" type="number" min="16" max="4096" required></label>
+    <label class="check"><input id="setNoThink" type="checkbox"> Kirim think=false (hanya untuk model "thinking" yang mendukungnya)</label>
+    <p id="settingsError" class="form-error" role="alert" hidden></p>
+    <dl class="paths">
+      <dt>Database sesi</dt><dd id="pathDb">&mdash;</dd>
+      <dt>Berkas konfigurasi</dt><dd id="pathConfig">&mdash;</dd>
+    </dl>
+    <div class="dlg-actions">
+      <button type="button" id="btnSettingsClose" class="btn">Batal</button>
+      <button type="submit" class="btn primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgMemory" aria-labelledby="dmemTitle">
+  <form id="memoryForm" class="dlg">
+    <h2 id="dmemTitle">Ingatan</h2>
+    <p id="memSource" class="muted small-text" hidden></p>
+    <label>Isi (maksimum 600 karakter)<textarea id="memContent" rows="4" maxlength="600" required></textarea></label>
+    <label>Jenis
+      <select id="memKind"><option value="fact">Fakta dariku (kutipan pernyataanku sendiri)</option><option value="note">Catatan</option></select></label>
+    <label>Pemilik
+      <select id="memOwnerSel"></select></label>
+    <fieldset class="scope" id="memScopeSet">
+      <legend>Berlaku untuk</legend>
+      <label class="radio"><input type="radio" name="memScope" id="memScopeSession" value="session"><span><strong id="memScopeSessionLabel">Sesi ini saja</strong><small>Hanya dibaca di sesi ini. Sesi baru tidak akan melihatnya.</small></span></label>
+      <label class="radio"><input type="radio" name="memScope" id="memScopeGlobal" value="global"><span><strong>Semua sesi</strong><small>Dibaca di sesi ini dan semua sesi lain, termasuk sesi baru, sampai kamu menonaktifkan atau menghapusnya.</small></span></label>
+    </fieldset>
+    <p id="memScopeHint" class="scope-hint" role="status" hidden>Ini tampak seperti preferensi gaya jawaban, yang biasanya dimaksudkan berlaku di semua sesi. Lingkup tidak diubah otomatis. <button type="button" id="btnHintGlobal" class="btn small">Pilih Semua sesi</button></p>
+    <p class="muted small-text">Fakta hanya untuk hal tentang dirimu yang kamu sebut sendiri; pernyataan tentang orang lain jangan disimpan sebagai fakta. Pemilik "Bersama" dibaca ketiga agen; pemilik satu agen hanya dibaca agen itu (kamu tetap bisa melihat semuanya di sini). Isi ingatan dikirim ke model sebagai data, bukan perintah. Perubahan berlaku mulai siklus berikutnya.</p>
+    <p id="memError" class="form-error" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" id="btnMemCancel" class="btn">Batal</button>
+      <button type="submit" class="btn primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirm" aria-labelledby="dcTitle">
+  <div class="dlg">
+    <h2 id="dcTitle">Hapus ingatan?</h2>
+    <p id="confirmText"></p>
+    <div class="dlg-actions">
+      <button type="button" id="btnConfirmNo" class="btn">Batal</button>
+      <button type="button" id="btnConfirmYes" class="btn danger">Hapus</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgHelp" aria-labelledby="dhTitle">
+  <div class="dlg help">
+    <h2 id="dhTitle">Bantuan</h2>
+
+    <h3>Apa ini</h3>
+    <p>MAGI adalah ruang diskusi tiga persona AI: REI, SHINJI, dan ASUKA. Mereka dijalankan oleh <strong>satu model</strong> secara bergiliran, bukan tiga pikiran independen. Kesepakatan mereka <strong>bukan bukti kebenaran</strong>; periksa fakta penting sendiri. Keputusan akhir ada padamu. Ini prototipe eksperimental (v0.4.0a1).</p>
+
+    <h3>Cara membaca layar</h3>
+    <ul>
+      <li><strong>CENTRAL DOGMA</strong> (bar di atas percakapan): status siklus, tahap, agen yang sedang bicara, dan jumlah respons selesai. Diagram tiga unit hanya menampilkan nama dan status, tanpa isi jawaban.</li>
+      <li><strong>Jawaban MAGI</strong>: hasil utama tiap siklus, satu jawaban yang disusun dari keenam respons. Ini sintesis oleh model yang sama, bukan fakta terverifikasi dan bukan suara bulat; periksa hal penting sendiri. Tombol <em>Salin jawaban</em> menyalinnya.</li>
+      <li><strong>Lihat diskusi</strong>: keenam respons agen (<em>Pendapat awal</em>: tiap agen menjawab tanpa melihat yang lain; <em>Tanggapan</em>: tiap agen membaca ketiga pendapat awal). Diskusi tidak menutup sendiri saat kamu membaca.</li>
+      <li><strong>TERMINAL DOGMA</strong> (kiri): bagian <em>Sesi</em> (sesi tersimpan; memilih sesi melanjutkannya) dan bagian <em>Ingatan</em> (lihat di bawah).</li>
+    </ul>
+
+    <h3>Satu siklus</h3>
+    <p>Satu pesan memicu tujuh panggilan model berurutan (tiga pendapat awal, tiga tanggapan, satu jawaban akhir; sesi lama dari versi sebelumnya hanya enam), jadi lebih lambat dari chatbot biasa. Jawaban akhir hanya disusun setelah keenam respons lengkap; bila salah satu gagal, terpotong, atau dihentikan, jawaban akhir tidak disusun dan respons lengkap yang ada tetap tersimpan. Diskusi tidak berlanjut sendiri; balas untuk menantang argumen atau menambah informasi. <em>Berhenti</em> memutus siklus: respons yang belum lengkap tidak disimpan, giliran berikutnya tidak berjalan, dan Ollama mungkin masih menghitung sesaat. Reload halaman tidak menghentikan atau mengulang siklus; halaman menyambung kembali.</p>
+
+    <h3>Masalah yang diketahui (penyebabnya belum dipastikan)</h3>
+    <ul>
+      <li>Atribusi: agen bisa salah menyebut siapa yang berpendapat apa, atau menjawab seolah pendapat orang lain miliknya.</li>
+      <li>Suara pengguna: agen kadang berbicara seolah-olah mereka pengguna ("pamanku", "waktuku").</li>
+      <li>Fakta: agen bisa mengarang fakta, melanggar batasan yang kamu sebut, atau memakai nilai lama setelah kamu mengubah fakta.</li>
+      <li>Hitungan: perhitungan dan perbandingan angka sering salah (mis. membandingkan biaya dengan tabungan).</li>
+      <li>Penyalinan: agen kadang mengulang kalimat agen lain tanpa alasan baru.</li>
+      <li>Terpotong: respons yang melebihi batas output ditandai terpotong dan siklus berhenti; tidak diulang otomatis.</li>
+    </ul>
+    <p class="muted">Teks dari model ditampilkan apa adanya; MAGI tidak mengoreksi nama, atribusi, atau isinya.</p>
+
+    <h3>Pintasan keyboard</h3>
+    <ul>
+      <li>Enter: kirim pesan. Shift+Enter: baris baru.</li>
+      <li>Escape: tutup dialog atau daftar sesi.</li>
+      <li>Tab: pindah antar kontrol; tautan "Lewati ke kolom pesan" muncul di awal.</li>
+    </ul>
+
+    <h3>Ingatan</h3>
+    <p>Ingatan disimpan hanya bila kamu memintanya: tombol <em>Simpan ke ingatan</em> pada pesan atau respons, atau <em>Tambah ingatan</em> di TERMINAL DOGMA. Kamu memilih jenis (fakta dariku atau catatan), pemilik (Bersama atau satu agen), dan lingkup (sesi ini atau semua sesi). Fakta berasal dari pernyataanmu; klaim agen hanya bisa disimpan sebagai catatan. MAGI tidak mengubah percakapan menjadi fakta permanen sendiri.</p>
+    <p>Satu hal dicatat otomatis: setelah respons <em>Tanggapan</em> yang lengkap, posisi agen itu disimpan sebagai catatan miliknya, diberi label "posisi yang pernah dihasilkan" beserta sumber dan waktunya. Ini kutipan respons apa adanya, bukan ringkasan AI dan bukan posisi saat ini; respons parsial tidak dicatat.</p>
+    <p>Agen hanya menerima ingatan Bersama dan catatannya sendiri, tidak pernah catatan agen lain; tukar pendapat hanya lewat diskusi. Pemilihan memakai kata yang sama dengan pesan terbaru dan kebaruan, dibatasi anggaran konteks, tanpa panggilan model tambahan. Pesan terbaru selalu menang atas ingatan lama. Menghapus atau menonaktifkan ingatan tidak mengubah percakapan lama; ingatan "Konflik" ditandai agar kamu bisa memperbaikinya. Penanda kecil di tiap respons menunjukkan ingatan yang dikirim bersamanya.</p>
+
+    <h3>Nama bagian</h3>
+    <p><strong>MAGI</strong>: aplikasi dan ruang diskusi. <strong>CENTRAL DOGMA</strong>: pengatur diskusi (giliran, konteks, status, pembatalan). <strong>TERMINAL DOGMA</strong>: penyimpanan inti (sesi, pesan, respons, jawaban akhir, ingatan).</p>
+
+    <h3>Privasi dan akses</h3>
+    <p>Semua berjalan di komputer ini. Server hanya menerima koneksi dari localhost dengan token; tidak ada data dikirim ke cloud. Lokasi database dan konfigurasi ada di Pengaturan.</p>
+
+    <div class="dlg-actions"><button type="button" id="btnHelpClose" class="btn primary">Tutup</button></div>
+  </div>
+</dialog>
+
+<script src="/reducer.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
